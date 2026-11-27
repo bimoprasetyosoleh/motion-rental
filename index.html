@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="Motion Rental menyediakan layanan rental mobil untuk perjalanan bisnis, liburan, dan kebutuhan harian.">
+  <title>Motion Rental — Your Journey, Our Priority</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span><i class="fa-solid fa-location-dot"></i> Yogyakarta, Indonesia</span>
+      <span>Professional Car Rental Service <i class="fa-solid fa-arrow-right"></i></span>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container nav">
+      <a href="#home" class="logo">
+        <span class="logo-mark"><i class="fa-solid fa-arrow-right"></i></span>
+        <span>MOTION<span class="logo-light">RENTAL</span></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#fleet">Our Fleet</a>
+        <a href="#about">About Us</a>
+        <a href="#process">How It Works</a>
+        <a href="#contact">Contact</a>
+        <a href="#booking" class="nav-cta">Book a Car <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <span class="eyebrow"><span></span> DRIVE YOUR NEXT ADVENTURE</span>
+          <h1>Move beyond<br>the <em>ordinary.</em></h1>
+          <p>
+            Temukan kendaraan yang tepat untuk setiap perjalanan.
+            Lebih fleksibel, lebih nyaman, dan lebih mudah bersama Motion Rental.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#fleet" class="btn btn-primary">Explore Our Fleet <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="#about" class="text-link">Discover Motion</a>
+          </div>
+
+          <div class="hero-meta">
+            <div><strong>12+</strong><span>Vehicle Options</span></div>
+            <div><strong>24/7</strong><span>Customer Support</span></div>
+            <div><strong>100%</strong><span>Travel Freedom</span></div>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85" alt="Mobil premium untuk perjalanan">
+          <div class="hero-image-caption">
+            <span>01 / THE MOTION EXPERIENCE</span>
+            <span>BUILT FOR THE JOURNEY</span>
+          </div>
+          <div class="hero-sticker">
+            <span>DRIVE</span>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <span>EXPLORE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-search">
+      <div class="container search-box">
+        <div class="search-title">
+          <span>FIND YOUR RIDE</span>
+          <h3>Where to next?</h3>
+        </div>
+
+        <div class="search-field">
+          <label for="quickCategory">Vehicle Type</label>
+          <select id="quickCategory">
+            <option value="all">All Categories</option>
+            <option value="city">City Car</option>
+            <option value="suv">SUV</option>
+            <option value="mpv">MPV</option>
+          </select>
+        </div>
+
+        <div class="search-field">
+          <label for="quickTransmission">Transmission</label>
+          <select id="quickTransmission">
+            <option value="all">All Transmissions</option>
+            <option value="Automatic">Automatic</option>
+            <option value="Manual">Manual</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary" id="findCar">Find a Car <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </section>
+
+    <section class="section fleet" id="fleet">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">OUR VEHICLE COLLECTION</span>
+            <h2>Find your perfect<br><em>driving partner.</em></h2>
+          </div>
+          <p>Mulai perjalananmu dengan pilihan kendaraan yang sesuai dengan kebutuhan dan gaya perjalananmu.</p>
+        </div>
+
+        <div class="fleet-toolbar">
+          <div class="fleet-filters" id="fleetFilters">
+            <button class="filter-btn active" data-filter="all">All Cars</button>
+            <button class="filter-btn" data-filter="city">City Car</button>
+            <button class="filter-btn" data-filter="suv">SUV</button>
+            <button class="filter-btn" data-filter="mpv">MPV</button>
+          </div>
+
+          <select id="sortCars" class="sort-select" aria-label="Urutkan mobil">
+            <option value="default">Sort: Recommended</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+        </div>
+
+        <div class="car-grid" id="carGrid"></div>
+      </div>
+    </section>
+
+    <section class="dark-banner" id="about">
+      <div class="container banner-grid">
+        <div class="banner-copy">
+          <span class="eyebrow">MORE THAN JUST A RIDE</span>
+          <h2>Every journey<br>has a <em>story.</em></h2>
+          <p>
+            Kami percaya perjalanan yang menyenangkan dimulai dari kendaraan
+            yang tepat. Motion Rental hadir memberikan pengalaman rental mobil
+            yang mudah, nyaman, dan transparan.
+          </p>
+          <a href="#booking" class="btn btn-orange">Start Your Journey <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="banner-image">
+          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1100&q=85" alt="Mobil premium">
+          <div class="image-index">MOTION / 2026</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process" id="process">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">SIMPLE BOOKING PROCESS</span>
+            <h2>Three steps.<br><em>One great journey.</em></h2>
+          </div>
+          <p>Booking kendaraan tidak perlu rumit. Cukup pilih, isi detail, dan konfirmasi pesanan.</p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card">
+            <span>01</span>
+            <div class="process-icon"><i class="fa-solid fa-car"></i></div>
+            <h3>Choose Your Car</h3>
+            <p>Pilih kendaraan berdasarkan kategori dan kebutuhan perjalanan.</p>
+          </article>
+          <article class="process-card">
+            <span>02</span>
+            <div class="process-icon"><i class="fa-solid fa-calendar-check"></i></div>
+            <h3>Book Your Dates</h3>
+            <p>Tentukan tanggal sewa dan lengkapi informasi pemesanan.</p>
+          </article>
+          <article class="process-card">
+            <span>03</span>
+            <div class="process-icon"><i class="fa-solid fa-road"></i></div>
+            <h3>Enjoy The Ride</h3>
+            <p>Konfirmasi booking bersama tim kami dan nikmati perjalanan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking-section" id="booking">
+      <div class="container booking-grid">
+        <div class="booking-info">
+          <span class="eyebrow">LET'S GET YOU MOVING</span>
+          <h2>Your next journey<br>starts <em>here.</em></h2>
+          <p>Isi detail pemesanan dan tim kami akan membantu mengonfirmasi ketersediaan kendaraan melalui WhatsApp.</p>
+
+          <div class="booking-feature">
+            <i class="fa-solid fa-calendar-days"></i>
+            <div><strong>Flexible rental dates</strong><span>Pilih periode sewa sesuai kebutuhan.</span></div>
+          </div>
+          <div class="booking-feature">
+            <i class="fa-solid fa-comments"></i>
+            <div><strong>Personal assistance</strong><span>Konsultasikan kebutuhan kendaraanmu.</span></div>
+          </div>
+        </div>
+
+        <form class="booking-form" id="bookingForm">
+          <div class="form-heading">
+            <div>
+              <span>YOUR RESERVATION</span>
+              <h3>Book your vehicle</h3>
+            </div>
+            <i class="fa-solid fa-car-side"></i>
+          </div>
+
+          <div class="form-group">
+            <label for="selectedCar">Select Vehicle</label>
+            <select id="selectedCar" required>
+              <option value="">Choose a vehicle</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="startDate">Pickup Date</label>
+              <input type="date" id="startDate" required>
+            </div>
+            <div class="form-group">
+              <label for="endDate">Return Date</label>
+              <input type="date" id="endDate" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="customerName">Full Name</label>
+              <input type="text" id="customerName" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <label for="customerPhone">WhatsApp Number</label>
+              <input type="tel" id="customerPhone" placeholder="08xxxxxxxxxx" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="rentalType">Rental Option</label>
+            <select id="rentalType" required>
+              <option value="self">Self Drive</option>
+              <option value="driver">With Driver</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="pickupLocation">Pickup Location</label>
+            <input type="text" id="pickupLocation" placeholder="Hotel, airport, or address" required>
+          </div>
+
+          <div class="booking-total">
+            <div><span>Rental Duration</span><strong id="rentalDuration">-</strong></div>
+            <div><span>Estimated Total</span><strong id="rentalTotal">Select a vehicle</strong></div>
+          </div>
+
+          <button class="btn btn-primary btn-full" type="submit">
+            Request Booking <i class="fa-brands fa-whatsapp"></i>
+          </button>
+          <small>*Harga final dan ketersediaan mobil dikonfirmasi oleh tim Motion Rental.</small>
+        </form>
+      </div>
+    </section>
+
+    <section class="section testimonials">
+      <div class="container">
+        <div class="testimonial-heading">
+          <span class="eyebrow">CUSTOMER EXPERIENCES</span>
+          <h2>Good rides.<br><em>Great memories.</em></h2>
+        </div>
+
+        <div class="testimonial-grid">
+          <article class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Proses booking mudah dan pilihan mobilnya sesuai kebutuhan perjalanan keluarga kami."</p>
+            <strong>Andi Pratama</strong>
+            <span>Family Trip</span>
+          </article>
+          <article class="testimonial-card featured">
+            <div class="stars">★★★★★</div>
+            <p>"Pelayanan responsif dan proses konsultasi sangat membantu. Perjalanan bisnis jadi lebih nyaman."</p>
+            <strong>Sarah Amelia</strong>
+            <span>Business Trip</span>
+          </article>
+          <article class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Website mudah dipakai untuk melihat kendaraan dan memperkirakan harga sewa."</p>
+            <strong>Rizky Ananda</strong>
+            <span>Holiday Trip</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container contact-inner">
+        <div>
+          <span class="eyebrow">THE ROAD IS YOURS</span>
+          <h2>Where will you<br><em>go next?</em></h2>
+        </div>
+        <a href="#booking" class="btn btn-white">Book Your Ride <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <span class="logo-mark"><i class="fa-solid fa-arrow-right"></i></span>
+          <span>MOTION<span class="logo-light">RENTAL</span></span>
+        </a>
+        <p>Your journey, our priority. Reliable rental cars for every kind of journey.</p>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <a href="#fleet">Our Fleet</a>
+        <a href="#about">About Us</a>
+        <a href="#process">How It Works</a>
+        <a href="#booking">Booking</a>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <span>Yogyakarta, Indonesia</span>
+        <span>+62 812-3456-7890</span>
+        <span>hello@motionrental.id</span>
+      </div>
+
+      <div>
+        <h4>Availability</h4>
+        <span>Monday - Sunday</span>
+        <span>08.00 - 22.00 WIB</span>
+        <span>Customer Support 24/7</span>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 Motion Rental. Demo website by BMPRSTY.</span>
+      <span>Drive with confidence.</span>
+    </div>
+  </footer>
+
+  <div class="modal" id="carModal" aria-hidden="true">
+    <div class="modal-overlay" data-close-modal></div>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <button class="modal-close" data-close-modal aria-label="Tutup">&times;</button>
+      <img id="modalImage" src="" alt="">
+      <div class="modal-info">
+        <span id="modalCategory"></span>
+        <h3 id="modalName"></h3>
+        <p id="modalDescription"></p>
+        <div class="modal-specs" id="modalSpecs"></div>
+        <div class="modal-price" id="modalPrice"></div>
+        <button class="btn btn-primary btn-full" id="modalBook">Book This Car <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
